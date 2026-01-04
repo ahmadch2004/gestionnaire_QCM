@@ -101,11 +101,6 @@ public class ClientQcmMqtt {
                 continue;
             }
 
-            if (choix.equals("4")) {
-                repondreQuestion(sc);
-                continue;
-            }
-
             if (choix.equals("5")) {
                 historique();
                 continue;
@@ -132,7 +127,6 @@ public class ClientQcmMqtt {
         System.out.println("1) Inscription");
         System.out.println("2) Authentification");
         System.out.println("3) Démarrer un QCM (idQcm)");
-        System.out.println("4) Répondre à la question courante");
         System.out.println("5) Historique");
         System.out.println("6) Scores");
         System.out.println("7) Suppression compte");
@@ -308,6 +302,8 @@ public class ClientQcmMqtt {
         this.idQcm = c.getString("idQcm");
         this.nbQuestions = c.getInt("nbQuestions");
         this.numeroQuestionCourant = c.getInt("numeroQuestion");
+
+        boucleQcm(sc);
     }
 
     private void repondreQuestion(Scanner sc) throws Exception {
@@ -382,6 +378,29 @@ public class ClientQcmMqtt {
             idQcm = null;
             nbQuestions = 0;
             numeroQuestionCourant = -1;
+        }
+    }
+
+    private void boucleQcm(Scanner sc) throws Exception {
+        while (idSession != null) {
+            System.out.print("Ton choix (0=blanc, 1..3): ");
+            int choix = Integer.parseInt(sc.nextLine().trim());
+
+            MessageQcm req = QcmJson.requeteReponse(pseudo, idSession, numeroQuestionCourant, choix);
+            MessageQcm rep = envoyerEtAttendreReponse(req);
+            afficherReponse(rep);
+
+            if (!rep.estSucces()) continue;
+
+            JSONObject c = rep.contenu();
+            if (c.has("intitule")) {
+                numeroQuestionCourant = c.getInt("numeroQuestion");
+            } else if (c.has("bonnes")) {
+                idSession = null;
+                idQcm = null;
+                nbQuestions = 0;
+                numeroQuestionCourant = -1;
+            }
         }
     }
 
