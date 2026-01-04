@@ -38,8 +38,8 @@ java {
 
 application {
     // Define the main class for the application.
-   // mainClass = 'gestionnaire.serveur.ServeurQcmMqtt'
-    mainClass = 'gestionnaire.client.ClientQcmMqtt'
+    mainClass = 'gestionnaire.serveur.ServeurQcmMqtt'
+    //mainClass = 'gestionnaire.client.ClientQcmMqtt'
 }
 
 tasks.named("run") {

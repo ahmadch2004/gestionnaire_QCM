@@ -17,7 +17,7 @@ import gestionnaire.utilisateur.Utilisateur;
 
 public class ServiceQcm {
 
-    private final Map<String, QcmList> qcms; // chargés une fois au démarrage
+    private final Map<String, QcmList> qcms; 
     private final StockUtilisateur stockUtilisateur;
 
     private final Map<String, SessionQcm> sessions = new HashMap<>();
