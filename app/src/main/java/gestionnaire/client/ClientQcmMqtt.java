@@ -200,6 +200,48 @@ public class ClientQcmMqtt {
             return;
         }
 
+        // ---- SCORES ----
+        if (c.has("scores")) {
+            JSONArray arr = c.getJSONArray("scores");
+            System.out.println("\n=== Scores ===");
+            if (arr.length() == 0) {
+                System.out.println("(aucun score)");
+                return;
+            }
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject it = arr.getJSONObject(i);
+
+                String idQcm = it.getString("idQcm");
+                int bonnes = it.getInt("bonnes");
+                int mauvaises = it.getInt("mauvaises");
+                int nonRep = it.getInt("nonReponses");
+
+                System.out.println("- " + idQcm + " : " + bonnes + " bonnes, " + mauvaises + " mauvaises, " + nonRep + " blancs");
+            }
+            return;
+        }
+
+        // ---- HISTORIQUE ----
+        if (c.has("items")) {
+            JSONArray arr = c.getJSONArray("items");
+            System.out.println("\n=== Historique ===");
+            if (arr.length() == 0) {
+                System.out.println("(historique vide)");
+                return;
+            }
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject it = arr.getJSONObject(i);
+
+                String idQcm = it.getString("idQcm");
+                int bonnes = it.getInt("bonnes");
+                int mauvaises = it.getInt("mauvaises");
+                int nonRep = it.getInt("nonReponses");
+
+                System.out.println("- " + idQcm + " : " + bonnes + " bonnes, " + mauvaises + " mauvaises, " + nonRep + " blancs");
+            }
+            return;
+        }
+
         // ---- QCM FINAL RESULT ----
         if (c.has("bonnes")) {
             System.out.println("\n=== Résultat QCM ===");
