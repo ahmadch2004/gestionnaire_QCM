@@ -81,6 +81,8 @@ public class ClientQcmMqtt {
 
                 mqtt.disconnect();
                 mqtt.close();
+
+                System.exit(0);
                 return;
             }
 
