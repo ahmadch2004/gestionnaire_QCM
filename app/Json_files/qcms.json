@@ -24,6 +24,112 @@
         { "intitule": "MQTT est ?", "p1": "Un protocole", "p2": "Un langage", "p3": "Un système d’exploitation", "bonne": 1 },
         { "intitule": "Le port 80 correspond à ?", "p1": "HTTP", "p2": "FTP", "p3": "SSH", "bonne": 1 }
       ]
+    },
+
+    {
+      "idQcm": "qcm2",
+      "questions": [
+        { "intitule": "3 + 5 = ?", "p1": "7", "p2": "8", "p3": "9", "bonne": 2 },
+        { "intitule": "Capitale de l’Espagne ?", "p1": "Madrid", "p2": "Barcelone", "p3": "Valence", "bonne": 1 },
+        { "intitule": "8 × 7 = ?", "p1": "54", "p2": "56", "p3": "64", "bonne": 2 },
+        { "intitule": "Python est ?", "p1": "Un serpent", "p2": "Un langage", "p3": "Un OS", "bonne": 2 },
+        { "intitule": "Représentation binaire de 4 ?", "p1": "100", "p2": "110", "p3": "010", "bonne": 1 },
+        { "intitule": "HTML sert à ?", "p1": "Styliser", "p2": "Structurer", "p3": "Compiler", "bonne": 2 },
+        { "intitule": "Linux est open source ?", "p1": "Oui", "p2": "Non", "p3": "Parfois", "bonne": 1 },
+        { "intitule": "HTTPS est sécurisé grâce à ?", "p1": "TLS", "p2": "FTP", "p3": "UDP", "bonne": 1 },
+        { "intitule": "Un octet contient ?", "p1": "4 bits", "p2": "8 bits", "p3": "16 bits", "bonne": 2 },
+        { "intitule": "Le clavier est un périphérique ?", "p1": "De sortie", "p2": "D’entrée", "p3": "Mixte", "bonne": 2 },
+        { "intitule": "La Terre tourne autour ?", "p1": "De la Lune", "p2": "Du Soleil", "p3": "De Mars", "bonne": 2 },
+        { "intitule": "RAM signifie ?", "p1": "Random Access Memory", "p2": "Read All Memory", "p3": "Rapid Access Module", "bonne": 1 },
+        { "intitule": "TCP garantit ?", "p1": "La rapidité", "p2": "La fiabilité", "p3": "L’anonymat", "bonne": 2 },
+        { "intitule": "Un fichier .java contient ?", "p1": "Du bytecode", "p2": "Du code source", "p3": "Du binaire", "bonne": 2 },
+        { "intitule": "IPv6 fait ?", "p1": "32 bits", "p2": "64 bits", "p3": "128 bits", "bonne": 3 },
+        { "intitule": "Un routeur sert à ?", "p1": "Stocker", "p2": "Routage réseau", "p3": "Compiler", "bonne": 2 },
+        { "intitule": "JSON est lisible par ?", "p1": "Humains", "p2": "Machines", "p3": "Les deux", "bonne": 3 },
+        { "intitule": "Un SSD utilise ?", "p1": "Des plateaux", "p2": "De la mémoire flash", "p3": "Des bandes", "bonne": 2 },
+        { "intitule": "Git permet ?", "p1": "Le versioning", "p2": "Le routage", "p3": "Le chiffrement", "bonne": 1 },
+        { "intitule": "MQTT fonctionne en mode ?", "p1": "Client-serveur", "p2": "Publish/Subscribe", "p3": "Peer-to-peer", "bonne": 2 }
+      ]
+    },
+
+    {
+      "idQcm": "qcm3",
+      "questions": [
+        { "intitule": "10 / 2 = ?", "p1": "4", "p2": "5", "p3": "6", "bonne": 2 },
+        { "intitule": "Capitale de l’Italie ?", "p1": "Milan", "p2": "Rome", "p3": "Naples", "bonne": 2 },
+        { "intitule": "Le CPU est ?", "p1": "Une mémoire", "p2": "Un processeur", "p3": "Un bus", "bonne": 2 },
+        { "intitule": "Java est compilé en ?", "p1": "Assembly", "p2": "Bytecode", "p3": "Machine native", "bonne": 2 },
+        { "intitule": "Une variable stocke ?", "p1": "Une valeur", "p2": "Un fichier", "p3": "Un programme", "bonne": 1 },
+        { "intitule": "CSS sert à ?", "p1": "Structurer", "p2": "Styliser", "p3": "Exécuter", "bonne": 2 },
+        { "intitule": "Linux est basé sur ?", "p1": "Windows", "p2": "Unix", "p3": "DOS", "bonne": 2 },
+        { "intitule": "UDP est ?", "p1": "Fiable", "p2": "Non fiable", "p3": "Chiffré", "bonne": 2 },
+        { "intitule": "Un switch travaille en ?", "p1": "Couche 2", "p2": "Couche 7", "p3": "Couche 1", "bonne": 1 },
+        { "intitule": "ASCII code ?", "p1": "Des images", "p2": "Des caractères", "p3": "Du son", "bonne": 2 },
+        { "intitule": "HTTP est ?", "p1": "Sans état", "p2": "Chiffré", "p3": "Persistant", "bonne": 1 },
+        { "intitule": "Un IDE sert à ?", "p1": "Coder", "p2": "Compiler seulement", "p3": "Naviguer", "bonne": 1 },
+        { "intitule": "La JVM est ?", "p1": "Virtuelle", "p2": "Physique", "p3": "Matérielle", "bonne": 1 },
+        { "intitule": "Un bug est ?", "p1": "Une erreur", "p2": "Une fonctionnalité", "p3": "Un test", "bonne": 1 },
+        { "intitule": "Un OS gère ?", "p1": "Le matériel", "p2": "Les utilisateurs", "p3": "Les deux", "bonne": 3 },
+        { "intitule": "GitHub est ?", "p1": "Un IDE", "p2": "Une plateforme Git", "p3": "Un langage", "bonne": 2 },
+        { "intitule": "SSH utilise le port ?", "p1": "22", "p2": "80", "p3": "443", "bonne": 1 },
+        { "intitule": "La pile TCP/IP a ?", "p1": "2 couches", "p2": "4 couches", "p3": "7 couches", "bonne": 2 },
+        { "intitule": "Un thread est ?", "p1": "Un processus léger", "p2": "Un fichier", "p3": "Un socket", "bonne": 1 },
+        { "intitule": "Le disque dur stocke ?", "p1": "Temporairement", "p2": "De façon permanente", "p3": "Rien", "bonne": 2 }
+      ]
+    },
+
+    {
+      "idQcm": "qcm4",
+      "questions": [
+        { "intitule": "2^3 = ?", "p1": "6", "p2": "8", "p3": "9", "bonne": 2 },
+        { "intitule": "DNS sert à ?", "p1": "Chiffrer", "p2": "Résoudre des noms", "p3": "Stocker", "bonne": 2 },
+        { "intitule": "RAM est ?", "p1": "Persistante", "p2": "Volatile", "p3": "Optique", "bonne": 2 },
+        { "intitule": "C est ?", "p1": "Interprété", "p2": "Compilé", "p3": "Scripté", "bonne": 2 },
+        { "intitule": "Un algorithme est ?", "p1": "Une recette", "p2": "Un bug", "p3": "Un langage", "bonne": 1 },
+        { "intitule": "IPv4 utilise ?", "p1": "Des décimaux", "p2": "Des hexadécimaux", "p3": "Des binaires visibles", "bonne": 1 },
+        { "intitule": "Un pare-feu sert à ?", "p1": "Bloquer", "p2": "Autoriser", "p3": "Les deux", "bonne": 3 },
+        { "intitule": "FTP est ?", "p1": "Un protocole", "p2": "Un OS", "p3": "Un langage", "bonne": 1 },
+        { "intitule": "Le kernel est ?", "p1": "Le cœur de l’OS", "p2": "Une app", "p3": "Un pilote", "bonne": 1 },
+        { "intitule": "Un backup sert à ?", "p1": "Accélérer", "p2": "Sauvegarder", "p3": "Chiffrer", "bonne": 2 },
+        { "intitule": "HTTPS utilise le port ?", "p1": "21", "p2": "80", "p3": "443", "bonne": 3 },
+        { "intitule": "Une VM est ?", "p1": "Physique", "p2": "Virtuelle", "p3": "Matérielle", "bonne": 2 },
+        { "intitule": "Le cloud est ?", "p1": "Local", "p2": "Distribué", "p3": "Offline", "bonne": 2 },
+        { "intitule": "Un bytecode est ?", "p1": "Lisible", "p2": "Intermédiaire", "p3": "Source", "bonne": 2 },
+        { "intitule": "Un commit Git est ?", "p1": "Une sauvegarde", "p2": "Un push", "p3": "Un clone", "bonne": 1 },
+        { "intitule": "SQL sert à ?", "p1": "Gérer des bases", "p2": "Routage", "p3": "Compiler", "bonne": 1 },
+        { "intitule": "Une clé primaire est ?", "p1": "Unique", "p2": "Optionnelle", "p3": "Dupliquée", "bonne": 1 },
+        { "intitule": "Un index accélère ?", "p1": "Les écritures", "p2": "Les lectures", "p3": "Le réseau", "bonne": 2 },
+        { "intitule": "Un socket permet ?", "p1": "La communication", "p2": "Le stockage", "p3": "La compilation", "bonne": 1 },
+        { "intitule": "MQTT est léger ?", "p1": "Oui", "p2": "Non", "p3": "Parfois", "bonne": 1 }
+      ]
+    },
+
+    {      
+      "idQcm": "qcm5",
+      "questions": [
+        { "intitule": "15 - 5 = ?", "p1": "8", "p2": "10", "p3": "12", "bonne": 2 },
+        { "intitule": "Capitale de l’Allemagne ?", "p1": "Berlin", "p2": "Munich", "p3": "Hambourg", "bonne": 1 },
+        { "intitule": "Un processus est ?", "p1": "Un programme en cours", "p2": "Un fichier", "p3": "Un thread", "bonne": 1 },
+        { "intitule": "La RAM est plus rapide que ?", "p1": "SSD", "p2": "CPU", "p3": "Cache", "bonne": 1 },
+        { "intitule": "Cache CPU sert à ?", "p1": "Stockage long terme", "p2": "Accélérer", "p3": "Chiffrer", "bonne": 2 },
+        { "intitule": "Une boucle for sert à ?", "p1": "Tester", "p2": "Répéter", "p3": "Charger", "bonne": 2 },
+        { "intitule": "Null signifie ?", "p1": "Zéro", "p2": "Absent", "p3": "Faux", "bonne": 2 },
+        { "intitule": "HTTP est textuel ?", "p1": "Oui", "p2": "Non", "p3": "Binaire", "bonne": 1 },
+        { "intitule": "Un serveur sert à ?", "p1": "Clienter", "p2": "Fournir un service", "p3": "Compiler", "bonne": 2 },
+        { "intitule": "Un client MQTT ?", "p1": "Publie", "p2": "Souscrit", "p3": "Les deux", "bonne": 3 },
+        { "intitule": "QoS 0 signifie ?", "p1": "Au plus une fois", "p2": "Exactement une fois", "p3": "Jamais", "bonne": 1 },
+        { "intitule": "QoS 2 garantit ?", "p1": "Rapidité", "p2": "Exactement une fois", "p3": "Zéro perte", "bonne": 2 },
+        { "intitule": "Un JSON commence par ?", "p1": "{", "p2": "[", "p3": "<", "bonne": 1 },
+        { "intitule": "Une API permet ?", "p1": "Interaction", "p2": "Stockage", "p3": "Compilation", "bonne": 1 },
+        { "intitule": "REST est ?", "p1": "Un protocole", "p2": "Un style", "p3": "Un langage", "bonne": 2 },
+        { "intitule": "Un test unitaire teste ?", "p1": "Tout", "p2": "Une unité", "p3": "Le réseau", "bonne": 2 },
+        { "intitule": "Une exception est ?", "p1": "Une erreur gérée", "p2": "Un warning", "p3": "Un log", "bonne": 1 },
+        { "intitule": "Le logging sert à ?", "p1": "Tracer", "p2": "Compiler", "p3": "Chiffrer", "bonne": 1 },
+        { "intitule": "Un deadlock est ?", "p1": "Un blocage", "p2": "Une erreur mémoire", "p3": "Un crash", "bonne": 1 },
+        { "intitule": "Le port 443 correspond à ?", "p1": "HTTP", "p2": "HTTPS", "p3": "SSH", "bonne": 2 }
+      ]
     }
+
   ]
+
 }

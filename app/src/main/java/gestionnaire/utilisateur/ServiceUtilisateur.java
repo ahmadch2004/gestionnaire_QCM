@@ -31,7 +31,7 @@ public class ServiceUtilisateur {
         if (!ok) {
             throw new ServiceException(CodeErreur.MAUVAIS_IDENTIFIANTS, "Mauvais identifiants");
         }
-        // Rien à stocker, pas de token.
+        
     }
 
     public void supprimerUtilisateur(String pseudo, String motDePasse) {
@@ -73,5 +73,5 @@ public class ServiceUtilisateur {
     }
 
 
-    
+
 }
