@@ -84,9 +84,9 @@ public class QcmJson {
     }
 
    
-    public static MessageQcm requeteLogout() {
-        return new MessageQcm(Service.LOGOUT, null, null, null, contenuVide());
-    }
+    // public static MessageQcm requeteLogout() {
+    //     return new MessageQcm(Service.LOGOUT, null, null, null, contenuVide());
+    // }
 
   
 
@@ -113,14 +113,14 @@ public class QcmJson {
     }
 
     
-    public static MessageQcm reponseDebutQcm(String idSession, String idQcm, int nbQuestions) {
-        JSONObject contenu = new JSONObject();
-        contenu.put("idSession", idSession);
-        contenu.put("idQcm", idQcm);
-        contenu.put("nbQuestions", nbQuestions);
+    // public static MessageQcm reponseDebutQcm(String idSession, String idQcm, int nbQuestions) {
+    //     JSONObject contenu = new JSONObject();
+    //     contenu.put("idSession", idSession);
+    //     contenu.put("idQcm", idQcm);
+    //     contenu.put("nbQuestions", nbQuestions);
 
-        return reponseSucces(Service.QCM_REQUETE, contenu);
-    }
+    //     return reponseSucces(Service.QCM_REQUETE, contenu);
+    // }
 
     
     public static MessageQcm reponseQuestion(String idSession, int numeroQuestion, String intitule, String prop1, String prop2, String prop3) {
@@ -135,14 +135,14 @@ public class QcmJson {
     }
 
     
-    public static MessageQcm reponseReponseRecue(String idSession, int numeroQuestion) {
-        JSONObject contenu = new JSONObject();
-        contenu.put("idSession", idSession);
-        contenu.put("numeroQuestion", numeroQuestion);
-        contenu.put("message", "REPONSE_RECUE");
+    // public static MessageQcm reponseReponseRecue(String idSession, int numeroQuestion) {
+    //     JSONObject contenu = new JSONObject();
+    //     contenu.put("idSession", idSession);
+    //     contenu.put("numeroQuestion", numeroQuestion);
+    //     contenu.put("message", "REPONSE_RECUE");
 
-        return reponseSucces(Service.QCM_REQUETE, contenu);
-    }
+    //     return reponseSucces(Service.QCM_REQUETE, contenu);
+    // }
 
     
     public static MessageQcm reponseCorrection(

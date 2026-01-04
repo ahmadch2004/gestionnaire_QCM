@@ -15,5 +15,5 @@ public class CodeErreur {
 
 
     public static final String QCM_INTROUVABLE = "qcm_introuvable";
-    public static final String QCM_DEJA_EN_COURS = "qcm_deja_en_cours";
+    // public static final String QCM_DEJA_EN_COURS = "qcm_deja_en_cours";
 }
