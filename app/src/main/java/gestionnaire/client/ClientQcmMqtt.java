@@ -8,14 +8,11 @@ import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttCallback;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import gestionnaire.protocol.MessageQcm;
 import gestionnaire.protocol.QcmJson;
-import gestionnaire.protocol.Service;
-import gestionnaire.protocol.Status;
 
 public class ClientQcmMqtt {
 
@@ -24,17 +21,17 @@ public class ClientQcmMqtt {
 
     private final MqttClient mqtt;
 
-    // Etat client
+    
     private String pseudo = null;
     private String motDePasse = null;
 
-    // Etat QCM en cours
+   
     private String idSession = null;
     private String idQcm = null;
     private int nbQuestions = 0;
     private int numeroQuestionCourant = -1;
 
-    // “Boite mail” bloquante (sans opt*, sans queue fancy)
+    
     private final Object lock = new Object();
     private String lastPayload = null;
 
@@ -64,7 +61,7 @@ public class ClientQcmMqtt {
         mqtt.connect();
         System.out.println("Connecté au broker MQTT.");
 
-        // On ne peut s'abonner qu'après avoir choisi un pseudo (topic dépend du pseudo)
+       
         boucleConsole();
     }
 
@@ -75,48 +72,36 @@ public class ClientQcmMqtt {
             afficherMenu();
             String choix = sc.nextLine().trim();
 
-            if (choix.equals("0")) {
-                System.out.println("Bye.");
-                sc.close();    // beugue sinon 
+            try {
+                if (choix.equals("0")) {
+                    System.out.println("Bye.");
+                    sc.close();
+                    mqtt.disconnect();
+                    mqtt.close();
+                    System.exit(0);
+                    return;
+                }
 
-                mqtt.disconnect();
-                mqtt.close();
+                if (choix.equals("1")) { inscription(sc); continue; }
+                if (choix.equals("2")) { authentification(sc); continue; }
+                if (choix.equals("3")) { demarrerQcm(sc); continue; }
+                if (choix.equals("5")) { historique(); continue; }
+                if (choix.equals("6")) { scores(); continue; }
+                if (choix.equals("7")) { suppression(); continue; }
 
-                System.exit(0); // continue a s'executer sans cette ligne
-                return;
+                System.out.println("Choix invalide.");
+
+            } catch (IllegalStateException e) {
+                
+                System.out.println("[ERREUR] " + e.getMessage());
+
+            } catch (NumberFormatException e) {
+                System.out.println("[ERREUR] Nombre invalide.");
+
+            } catch (Exception e) {
+               
+                System.out.println("[ERREUR] " + e.getMessage());
             }
-
-            if (choix.equals("1")) {
-                inscription(sc);
-                continue;
-            }
-
-            if (choix.equals("2")) {
-                authentification(sc);
-                continue;
-            }
-
-            if (choix.equals("3")) {
-                demarrerQcm(sc);
-                continue;
-            }
-
-            if (choix.equals("5")) {
-                historique();
-                continue;
-            }
-
-            if (choix.equals("6")) {
-                scores();
-                continue;
-            }
-
-            if (choix.equals("7")) {
-                suppression();
-                continue;
-            }
-
-            System.out.println("Choix invalide.");
         }
     }
 
@@ -134,7 +119,7 @@ public class ClientQcmMqtt {
         System.out.print("> ");
     }
 
-    // ---------------- MQTT helpers ----------------
+    
 
     private void subscribeRepTopicOrDie(String pseudo) throws Exception {
         if (pseudo == null || pseudo.isBlank()) throw new IllegalArgumentException("pseudo vide");
@@ -145,18 +130,18 @@ public class ClientQcmMqtt {
     }
 
     private MessageQcm envoyerEtAttendreReponse(MessageQcm req) throws Exception {
-        // reset mailbox
+        
         synchronized (lock) {
             lastPayload = null;
         }
 
-        // publish
+        
         String payload = req.toString();
         MqttMessage msg = new MqttMessage(payload.getBytes(StandardCharsets.UTF_8));
         msg.setQos(1);
         mqtt.publish(TOPIC_REQ, msg);
 
-        // wait response
+        
         String repBrut = attendrePayload(5000);
         if (repBrut == null) {
             throw new RuntimeException("Aucune réponse du serveur (timeout).");
@@ -200,7 +185,7 @@ public class ClientQcmMqtt {
             return;
         }
 
-        // ---- SCORES ----
+        
         if (c.has("scores")) {
             JSONArray arr = c.getJSONArray("scores");
             System.out.println("\n=== Scores (autres utilisateurs) ===");
@@ -223,7 +208,7 @@ public class ClientQcmMqtt {
             return;
         }
 
-        // ---- HISTORIQUE ----
+        
         if (c.has("items")) {
             JSONArray arr = c.getJSONArray("items");
             System.out.println("\n=== Historique ===");
@@ -244,7 +229,7 @@ public class ClientQcmMqtt {
             return;
         }
 
-        // ---- QCM FINAL RESULT ----
+        
         if (c.has("bonnes")) {
             System.out.println("\n=== Résultat QCM ===");
             System.out.println("Bonnes réponses   : " + c.getInt("bonnes"));
@@ -258,13 +243,13 @@ public class ClientQcmMqtt {
             return;
         }
 
-        // ---- GENERIC OK ----
+       
         if (c.has("message")) {
             System.out.println(c.getString("message"));
             return;
         }
 
-        // fallback (should never happen if protocol is respected)
+       
         System.out.println(c.toString(2));
     }
 
@@ -274,7 +259,7 @@ public class ClientQcmMqtt {
         }
     }
 
-    // ---------------- Actions ----------------
+   
 
     private void inscription(Scanner sc) throws Exception {
         System.out.print("Pseudo: ");
@@ -284,9 +269,7 @@ public class ClientQcmMqtt {
         System.out.print("Email: ");
         String email = sc.nextLine().trim();
 
-        // Pour recevoir la réponse, il faut être abonné au topic de réponse
-        // => on fixe pseudo local + subscribe
-        // (si tu veux autoriser inscription sans subscribe, il faudrait topic rep "inconnu", etc. mais toi tu veux strict)
+       
         this.pseudo = p;
         subscribeRepTopicOrDie(p);
 
@@ -294,7 +277,7 @@ public class ClientQcmMqtt {
         MessageQcm rep = envoyerEtAttendreReponse(req);
         afficherReponse(rep);
 
-        // pas de login automatique ici (à toi de voir)
+        
     }
 
     private void authentification(Scanner sc) throws Exception {
@@ -313,9 +296,9 @@ public class ClientQcmMqtt {
         afficherReponse(rep);
 
         if (rep.estSucces()) {
-            // ok
+            
         } else {
-            // reset si auth échoue
+            
             this.pseudo = null;
             this.motDePasse = null;
         }
@@ -333,10 +316,10 @@ public class ClientQcmMqtt {
 
         if (!rep.estSucces()) return;
 
-        // Le serveur renvoie directement une question dans ton ServiceQcm actuel
+       
         JSONObject c = rep.contenu();
 
-        // strict: champs obligatoires
+        
         if (!c.has("idSession")) throw new RuntimeException("Réponse serveur sans idSession");
         if (!c.has("idQcm")) throw new RuntimeException("Réponse serveur sans idQcm");
         if (!c.has("nbQuestions")) throw new RuntimeException("Réponse serveur sans nbQuestions");
@@ -361,7 +344,7 @@ public class ClientQcmMqtt {
         System.out.print("Ton choix (0=blanc, 1..3): ");
         int choix = Integer.parseInt(sc.nextLine().trim());
 
-        // IMPORTANT: on inclut pseudo + idSession + numeroQuestion + choix
+       
         MessageQcm req = QcmJson.requeteReponse(pseudo, idSession, numeroQuestionCourant, choix);
         MessageQcm rep = envoyerEtAttendreReponse(req);
         afficherReponse(rep);
@@ -370,9 +353,7 @@ public class ClientQcmMqtt {
 
         JSONObject c = rep.contenu();
 
-        // Deux cas:
-        // - question suivante (contient "numeroQuestion" + "intitule" + "propositions")
-        // - correction finale (contient "bonnes"/"mauvaises"/...)
+       
         if (c.has("intitule")) {
             // prochaine question
             if (!c.has("numeroQuestion")) throw new RuntimeException("Réponse question sans numeroQuestion");
@@ -381,7 +362,7 @@ public class ClientQcmMqtt {
         }
 
         if (c.has("bonnes")) {
-            // fin QCM
+            
             System.out.println("QCM terminé.");
             idSession = null;
             idQcm = null;
@@ -390,7 +371,7 @@ public class ClientQcmMqtt {
             return;
         }
 
-        // sinon format inattendu
+        
         throw new RuntimeException("Réponse QCM inattendue: " + c.toString());
     }
 
@@ -415,7 +396,7 @@ public class ClientQcmMqtt {
         afficherReponse(rep);
 
         if (rep.estSucces()) {
-            // reset local
+            
             pseudo = null;
             motDePasse = null;
             idSession = null;
@@ -449,13 +430,13 @@ public class ClientQcmMqtt {
     }
 
     public static void main(String[] args) throws Exception {
-        // Mets l'IP du broker (VM mosquitto)
+        
         String broker = "tcp://10.11.43.107:1883";
 
         ClientQcmMqtt c = new ClientQcmMqtt(broker);
         c.demarrer();
 
-        // pour garder l'appli vivante, même si tu sors du menu par erreur
+       
         for (;;) Thread.sleep(60_000);
     }
 }
