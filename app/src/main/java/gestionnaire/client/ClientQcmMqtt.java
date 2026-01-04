@@ -187,6 +187,7 @@ public class ClientQcmMqtt {
 
         
         if (c.has("scores")) {
+            System.out.println(c.toString(2));
             JSONArray arr = c.getJSONArray("scores");
             System.out.println("\n=== Scores (moyenne des autres) ===");
             if (arr.length() == 0) {
