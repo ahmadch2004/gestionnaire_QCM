@@ -112,8 +112,8 @@ public class ClientQcmMqtt {
         System.out.println("1) Inscription");
         System.out.println("2) Authentification");
         System.out.println("3) Démarrer un QCM (idQcm)");
-        System.out.println("4) Historique");
-        System.out.println("5) Scores");
+        System.out.println("4) Mon historique");
+        System.out.println("5) Moyenne des scores des autres");
         System.out.println("6) Suppression compte");
         System.out.println("0) Quitter");
         System.out.print("> ");
@@ -187,7 +187,7 @@ public class ClientQcmMqtt {
 
         
         if (c.has("scores")) {
-            System.out.println(c.toString(2));
+            
             JSONArray arr = c.getJSONArray("scores");
             System.out.println("\n=== Scores (moyenne des autres) ===");
             if (arr.length() == 0) {
