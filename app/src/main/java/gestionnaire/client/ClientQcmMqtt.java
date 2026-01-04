@@ -269,15 +269,17 @@ public class ClientQcmMqtt {
         System.out.print("Email: ");
         String email = sc.nextLine().trim();
 
-       
-        this.pseudo = p;
+        String repTopic = TOPIC_REP_PREFIX + p;
+
         subscribeRepTopicOrDie(p);
-
-        MessageQcm req = QcmJson.requeteInscription(p, mdp, email);
-        MessageQcm rep = envoyerEtAttendreReponse(req);
-        afficherReponse(rep);
-
-        
+        try {
+            MessageQcm req = QcmJson.requeteInscription(p, mdp, email);
+            MessageQcm rep = envoyerEtAttendreReponse(req);
+            afficherReponse(rep);
+        } finally {
+            //ne pas enlever, ça me plantait le code sinon
+            try { mqtt.unsubscribe(repTopic); } catch (Exception ignored) {}
+        }
     }
 
     private void authentification(Scanner sc) throws Exception {
