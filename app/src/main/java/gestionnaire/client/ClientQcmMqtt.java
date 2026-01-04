@@ -77,7 +77,10 @@ public class ClientQcmMqtt {
 
             if (choix.equals("0")) {
                 System.out.println("Bye.");
+                sc.close();    // beugue sinon 
+
                 mqtt.disconnect();
+                mqtt.close();
                 return;
             }
 
