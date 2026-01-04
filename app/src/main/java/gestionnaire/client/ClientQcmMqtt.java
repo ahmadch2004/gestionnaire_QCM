@@ -82,7 +82,7 @@ public class ClientQcmMqtt {
                 mqtt.disconnect();
                 mqtt.close();
 
-                System.exit(0);
+                System.exit(0); // continue a s'executer sans cette ligne
                 return;
             }
 
@@ -186,13 +186,48 @@ public class ClientQcmMqtt {
 
     private void afficherReponse(MessageQcm rep) {
         if (rep.estErreur()) {
-            System.out.println("[ERREUR] " + rep.codeErreur() + " - " + rep.messageErreur());
+            System.out.println("[ERREUR] " + rep.codeErreur() + " - " rep.messageErreur());
             return;
         }
 
-        System.out.println("[OK] service=" + rep.service());
         JSONObject c = rep.contenu();
-        if (c != null) System.out.println(c.toString(2));
+        if (c == null) return;
+
+       
+        if (c.has("intitule") && c.has("propositions")) {
+            System.out.println();
+            System.out.println("Question " + c.getInt("numeroQuestion") + " / " + c.getInt("nbQuestions"));
+            System.out.println(c.getString("intitule"));
+
+            JSONArray props = c.getJSONArray("propositions");
+            for (int i = 0; i < props.length(); i++) {
+                System.out.println((i + 1) + ") " + props.getString(i));
+            }
+            return;
+        }
+
+        // ---- QCM FINAL RESULT ----
+        if (c.has("bonnes")) {
+            System.out.println("\n=== Résultat QCM ===");
+            System.out.println("Bonnes réponses   : " + c.getInt("bonnes"));
+            System.out.println("Mauvaises réponses: " + c.getInt("mauvaises"));
+            System.out.println("Sans réponse      : " + c.getInt("nonReponses"));
+
+            double moy = c.getDouble("moyenneAutres");
+            if (moy >= 0) {
+                System.out.println("Moyenne des autres: " + moy);
+            }
+            return;
+        }
+
+        // ---- GENERIC OK ----
+        if (c.has("message")) {
+            System.out.println(c.getString("message"));
+            return;
+        }
+
+        // fallback (should never happen if protocol is respected)
+        System.out.println(c.toString(2));
     }
 
     private void exigerConnecte() {
