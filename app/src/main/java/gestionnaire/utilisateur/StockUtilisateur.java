@@ -182,4 +182,32 @@ public class StockUtilisateur {
             throw new RuntimeException("Impossible de charger: " + e.getMessage());
         }
     }
+
+    public JSONArray moyennesAutresParQcm(String pseudoExclu) {
+        Map<String, int[]> agg = new HashMap<>(); 
+
+        for (Utilisateur u : utilisateurs.values()) {
+            if (pseudoExclu != null && pseudoExclu.equals(u.pseudo)) continue;
+
+            for (TentativeQcm t : u.historique) {
+                agg.putIfAbsent(t.idQcm, new int[]{0, 0});
+                int[] v = agg.get(t.idQcm);
+                v[0] += t.bonnes;
+                v[1] += 1;
+            }
+        }
+
+        JSONArray out = new JSONArray();
+        for (Map.Entry<String, int[]> e : agg.entrySet()) {
+            String idQcm = e.getKey();
+            int somme = e.getValue()[0];
+            int nb = e.getValue()[1];
+
+            JSONObject o = new JSONObject();
+            o.put("idQcm", idQcm);
+            o.put("moyenneAutres", nb == 0 ? -1.0 : ((double) somme / nb));
+            out.put(o);
+        }
+        return out;
+    }
 }

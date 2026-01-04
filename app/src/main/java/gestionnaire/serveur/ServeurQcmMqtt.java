@@ -186,8 +186,8 @@ public class ServeurQcmMqtt {
         String pseudo = contenu.getString("pseudo");
         String motDePasse = contenu.getString("motDePasse");
 
-        JSONArray scores = serviceUtilisateur.scoresAutresUtilisateurs(pseudo, motDePasse);
-
+        JSONArray scores = serviceUtilisateur.scoresMoyensAutres(pseudo, motDePasse);
+        
         return QcmJson.reponseScores(scores);
     }
 

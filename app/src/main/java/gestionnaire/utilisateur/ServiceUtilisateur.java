@@ -43,51 +43,35 @@ public class ServiceUtilisateur {
 
     public JSONArray historique(String pseudo, String motDePasse) {
        
-        if (!stock.authentifier(pseudo, motDePasse)) {
-            throw new ServiceException(CodeErreur.UTILISATEUR_NON_AUTHENTIFIE, "Non authentifié");
-        }
-
-        List<TentativeQcm> hist = stock.historique(pseudo);
-        JSONArray items = new JSONArray();
-
-        for (TentativeQcm t : hist) {
-            Double m = stock.moyenneAutres(t.idQcm, pseudo);
-
-            JSONObject it = new JSONObject();
-            it.put("idQcm", t.idQcm);
-            it.put("bonnes", t.bonnes);
-            it.put("mauvaises", t.mauvaises);
-            it.put("nonReponses", t.nonReponses);
-            it.put("moyenneAutres", (m == null) ? -1.0 : m);
-
-            items.put(it);
-        }
-        return items;
-    }
-
-    public JSONArray scoresAutresUtilisateurs(String pseudo, String motDePasse) {
-        if (!stock.authentifier(pseudo, motDePasse)) {
-            throw new ServiceException(CodeErreur.UTILISATEUR_NON_AUTHENTIFIE, "Non authentifié");
-        }
-
-        JSONArray out = new JSONArray();
-
-        for (Utilisateur u : stock.tousLesUtilisateurs()) {
-            if (u == null) continue;
-            if (u.pseudo != null && u.pseudo.equals(pseudo)) continue; // exclure moi
-
-            for (TentativeQcm t : u.historique) {
-                JSONObject o = new JSONObject();
-                o.put("pseudo", u.pseudo);
-                o.put("idQcm", t.idQcm);
-                o.put("bonnes", t.bonnes);
-                o.put("mauvaises", t.mauvaises);
-                o.put("nonReponses", t.nonReponses);
-                o.put("timestamp", t.timestamp);
-                out.put(o);
+            if (!stock.authentifier(pseudo, motDePasse)) {
+                throw new ServiceException(CodeErreur.UTILISATEUR_NON_AUTHENTIFIE, "Non authentifié");
             }
+
+            List<TentativeQcm> hist = stock.historique(pseudo);
+            JSONArray items = new JSONArray();
+
+            for (TentativeQcm t : hist) {
+                Double m = stock.moyenneAutres(t.idQcm, pseudo);
+
+                JSONObject it = new JSONObject();
+                it.put("idQcm", t.idQcm);
+                it.put("bonnes", t.bonnes);
+                it.put("mauvaises", t.mauvaises);
+                it.put("nonReponses", t.nonReponses);
+                it.put("moyenneAutres", (m == null) ? -1.0 : m);
+
+                items.put(it);
+            }
+            return items;
         }
 
-        return out;
+        public JSONArray scoresMoyensAutres(String pseudo, String motDePasse) {
+        if (!stock.authentifier(pseudo, motDePasse)) {
+            throw new ServiceException(CodeErreur.UTILISATEUR_NON_AUTHENTIFIE, "Non authentifié");
+        }
+        return stock.moyennesAutresParQcm(pseudo);
     }
+
+
+    
 }

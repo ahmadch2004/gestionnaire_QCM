@@ -85,9 +85,9 @@ public class ClientQcmMqtt {
                 if (choix.equals("1")) { inscription(sc); continue; }
                 if (choix.equals("2")) { authentification(sc); continue; }
                 if (choix.equals("3")) { demarrerQcm(sc); continue; }
-                if (choix.equals("5")) { historique(); continue; }
-                if (choix.equals("6")) { scores(); continue; }
-                if (choix.equals("7")) { suppression(); continue; }
+                if (choix.equals("4")) { historique(); continue; }
+                if (choix.equals("5")) { scores(); continue; }
+                if (choix.equals("6")) { suppression(); continue; }
 
                 System.out.println("Choix invalide.");
 
@@ -112,9 +112,9 @@ public class ClientQcmMqtt {
         System.out.println("1) Inscription");
         System.out.println("2) Authentification");
         System.out.println("3) Démarrer un QCM (idQcm)");
-        System.out.println("5) Historique");
-        System.out.println("6) Scores");
-        System.out.println("7) Suppression compte");
+        System.out.println("4) Historique");
+        System.out.println("5) Scores");
+        System.out.println("6) Suppression compte");
         System.out.println("0) Quitter");
         System.out.print("> ");
     }
@@ -188,22 +188,22 @@ public class ClientQcmMqtt {
         
         if (c.has("scores")) {
             JSONArray arr = c.getJSONArray("scores");
-            System.out.println("\n=== Scores (autres utilisateurs) ===");
+            System.out.println("\n=== Scores (moyenne des autres) ===");
             if (arr.length() == 0) {
-                System.out.println("(aucun score)");
+                System.out.println("(aucune donnée)");
                 return;
             }
 
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject it = arr.getJSONObject(i);
-
-                String user = it.getString("pseudo");
                 String idQcm = it.getString("idQcm");
-                int bonnes = it.getInt("bonnes");
-                int mauvaises = it.getInt("mauvaises");
-                int nonRep = it.getInt("nonReponses");
+                double moy = it.getDouble("moyenneAutres");
 
-                System.out.println("- " + user + " | " + idQcm + " : " + bonnes + " bonnes, " + mauvaises + " mauvaises, " + nonRep + " blancs");
+                if (moy < 0) {
+                    System.out.println("- " + idQcm + " : moyenne des autres = N/A");
+                } else {
+                    System.out.println("- " + idQcm + " : score moyen = " + moy);
+                }
             }
             return;
         }
@@ -236,10 +236,7 @@ public class ClientQcmMqtt {
             System.out.println("Mauvaises réponses: " + c.getInt("mauvaises"));
             System.out.println("Sans réponse      : " + c.getInt("nonReponses"));
 
-            double moy = c.getDouble("moyenneAutres");
-            if (moy >= 0) {
-                System.out.println("Moyenne des autres: " + moy);
-            }
+            
             return;
         }
 
@@ -278,6 +275,7 @@ public class ClientQcmMqtt {
             afficherReponse(rep);
         } finally {
             //ne pas enlever, ça me plantait le code sinon
+            System.out.print("desabonné (topic mqtt)");
             try { mqtt.unsubscribe(repTopic); } catch (Exception ignored) {}
         }
     }
