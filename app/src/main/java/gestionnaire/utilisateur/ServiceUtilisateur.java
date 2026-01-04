@@ -64,4 +64,30 @@ public class ServiceUtilisateur {
         }
         return items;
     }
+
+    public JSONArray scoresAutresUtilisateurs(String pseudo, String motDePasse) {
+        if (!stock.authentifier(pseudo, motDePasse)) {
+            throw new ServiceException(CodeErreur.UTILISATEUR_NON_AUTHENTIFIE, "Non authentifié");
+        }
+
+        JSONArray out = new JSONArray();
+
+        for (Utilisateur u : stock.tousLesUtilisateurs()) {
+            if (u == null) continue;
+            if (u.pseudo != null && u.pseudo.equals(pseudo)) continue; // exclure moi
+
+            for (TentativeQcm t : u.historique) {
+                JSONObject o = new JSONObject();
+                o.put("pseudo", u.pseudo);
+                o.put("idQcm", t.idQcm);
+                o.put("bonnes", t.bonnes);
+                o.put("mauvaises", t.mauvaises);
+                o.put("nonReponses", t.nonReponses);
+                o.put("timestamp", t.timestamp);
+                out.put(o);
+            }
+        }
+
+        return out;
+    }
 }

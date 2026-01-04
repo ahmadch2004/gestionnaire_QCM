@@ -203,20 +203,22 @@ public class ClientQcmMqtt {
         // ---- SCORES ----
         if (c.has("scores")) {
             JSONArray arr = c.getJSONArray("scores");
-            System.out.println("\n=== Scores ===");
+            System.out.println("\n=== Scores (autres utilisateurs) ===");
             if (arr.length() == 0) {
                 System.out.println("(aucun score)");
                 return;
             }
+
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject it = arr.getJSONObject(i);
 
+                String user = it.getString("pseudo");
                 String idQcm = it.getString("idQcm");
                 int bonnes = it.getInt("bonnes");
                 int mauvaises = it.getInt("mauvaises");
                 int nonRep = it.getInt("nonReponses");
 
-                System.out.println("- " + idQcm + " : " + bonnes + " bonnes, " + mauvaises + " mauvaises, " + nonRep + " blancs");
+                System.out.println("- " + user + " | " + idQcm + " : " + bonnes + " bonnes, " + mauvaises + " mauvaises, " + nonRep + " blancs");
             }
             return;
         }

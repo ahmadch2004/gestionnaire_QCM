@@ -21,6 +21,10 @@ public class StockUtilisateur {
         charger();
     }
 
+    public Iterable<Utilisateur> tousLesUtilisateurs() {
+        return utilisateurs.values(); 
+    }
+
     public boolean existe(String pseudo) {
         return utilisateurs.containsKey(pseudo);
     }
