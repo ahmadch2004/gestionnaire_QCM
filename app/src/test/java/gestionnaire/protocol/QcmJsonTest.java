@@ -50,5 +50,6 @@ public class QcmJsonTest {
         assertEquals(Service.AUTHENTIFICATION, lu.service());
         assertEquals("bob", lu.contenu().getString("pseudo"));
         assertEquals("pwd", lu.contenu().getString("motDePasse"));
+        System.out.println("test passed");
     }
 }
