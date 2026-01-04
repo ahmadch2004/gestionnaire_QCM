@@ -1,0 +1,29 @@
+{
+  "qcms": [
+    {
+      "idQcm": "qcm1",
+      "questions": [
+        { "intitule": "2 + 2 = ?", "p1": "3", "p2": "4", "p3": "5", "bonne": 2 },
+        { "intitule": "Quelle est la capitale de la France ?", "p1": "Paris", "p2": "Londres", "p3": "Berlin", "bonne": 1 },
+        { "intitule": "5 × 6 = ?", "p1": "30", "p2": "11", "p3": "56", "bonne": 1 },
+        { "intitule": "Java est ?", "p1": "Une boisson", "p2": "Un langage", "p3": "Une planète", "bonne": 2 },
+        { "intitule": "Représentation binaire de 2 ?", "p1": "10", "p2": "11", "p3": "01", "bonne": 1 },
+        { "intitule": "1 + 1 = ?", "p1": "1", "p2": "2", "p3": "3", "bonne": 2 },
+        { "intitule": "Le soleil se lève à l’?", "p1": "Ouest", "p2": "Est", "p3": "Nord", "bonne": 2 },
+        { "intitule": "HTTP signifie ?", "p1": "HyperText Transfer Protocol", "p2": "High Transfer Text Program", "p3": "Hyper Tool Transfer Process", "bonne": 1 },
+        { "intitule": "Linux est ?", "p1": "Un système d’exploitation", "p2": "Un navigateur", "p3": "Un IDE", "bonne": 1 },
+        { "intitule": "La RAM est volatile ?", "p1": "Oui", "p2": "Non", "p3": "Parfois", "bonne": 1 },
+        { "intitule": "La Terre est ?", "p1": "Plate", "p2": "Ronde", "p3": "Cubique", "bonne": 2 },
+        { "intitule": "TCP est ?", "p1": "Un protocole", "p2": "Un langage", "p3": "Un processeur", "bonne": 1 },
+        { "intitule": "Un SSD est plus rapide qu’un HDD ?", "p1": "Oui", "p2": "Non", "p3": "Ils sont équivalents", "bonne": 1 },
+        { "intitule": "Git est ?", "p1": "Une base de données", "p2": "Un système de gestion de versions", "p3": "Un système d’exploitation", "bonne": 2 },
+        { "intitule": "JSON est ?", "p1": "Binaire", "p2": "Texte", "p3": "Une image", "bonne": 2 },
+        { "intitule": "Taille d’une adresse IPv4 ?", "p1": "32 bits", "p2": "64 bits", "p3": "128 bits", "bonne": 1 },
+        { "intitule": "Java s’exécute sur ?", "p1": "La JVM", "p2": "Le BIOS", "p3": "Le noyau", "bonne": 1 },
+        { "intitule": "Le CPU exécute ?", "p1": "Des instructions", "p2": "Des fichiers", "p3": "Des paquets réseau", "bonne": 1 },
+        { "intitule": "MQTT est ?", "p1": "Un protocole", "p2": "Un langage", "p3": "Un système d’exploitation", "bonne": 1 },
+        { "intitule": "Le port 80 correspond à ?", "p1": "HTTP", "p2": "FTP", "p3": "SSH", "bonne": 1 }
+      ]
+    }
+  ]
+}
