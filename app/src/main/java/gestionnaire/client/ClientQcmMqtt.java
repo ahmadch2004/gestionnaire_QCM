@@ -186,7 +186,7 @@ public class ClientQcmMqtt {
 
     private void afficherReponse(MessageQcm rep) {
         if (rep.estErreur()) {
-            System.out.println("[ERREUR] " + rep.codeErreur() + " - " rep.messageErreur());
+            System.out.println("[ERREUR] " + rep.codeErreur() + " - " + rep.messageErreur());
             return;
         }
 
